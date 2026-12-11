@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Surfaces and ink — aligned with ReviewSense design system */
+  --color-canvas: #f5f5f7;
+  --color-line: #e5e7eb;
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #4b5563;
+  --color-ink-muted: #6b7280;
+
+  /* Restrained soft-blue primary accent */
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-200: #bfdbfe;
+  --color-accent-500: #3b82f6;
+  --color-accent-600: #2563eb;
+  --color-accent-700: #1d4ed8;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.02);
+  --shadow-lift: 0 6px 18px -6px rgb(0 0 0 / 0.09), 0 2px 6px -2px rgb(0 0 0 / 0.04);
+  --shadow-pop: 0 10px 30px -8px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.05);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white text-ink text-sm font-sans;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  button, [role='button'], summary, label[for], select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-soft;
+  }
+  .field-input {
+    @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-gray-400 transition-all duration-150;
+    @apply focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-100;
+    @apply disabled:bg-gray-50 disabled:text-ink-muted;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+  .card-interactive {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300;
+  }
+  .card-interactive:hover {
+    box-shadow: var(--shadow-lift);
+  }
+  .animate-pop {
+    animation: popIn 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
